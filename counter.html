@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Touch Counter</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    #counter {
+      font-size: 60px;
+      margin: 20px 0;
+      color: #007bff;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Touch Counter</h1>
+  <div id="counter">0</div>
+  <button id="touchButton">Touch Me!</button>
+
+  <script>
+    let count = 0;
+    const counter = document.getElementById('counter');
+    const button = document.getElementById('touchButton');
+
+    button.addEventListener('click', () => {
+      count++;
+      counter.textContent = count;
+    });
+
+    // Mobile-friendly touch event
+    button.addEventListener('touchstart', (e) => {
+      e.preventDefault(); // Prevents double counting with click
+      count++;
+      counter.textContent = count;
+    });
+  </script>
+
+</body>
+</html>
